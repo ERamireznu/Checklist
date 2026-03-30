@@ -43,8 +43,7 @@ dic_all = {' ':[],
 
 
 #start--------------------------------------------------------
-st.subheader("Checklist (local version)", divider="green")
-##st.write(" ")#, font=("Arial",9,"bold"), anchor="w")
+st.subheader("Checklist", divider="green")
 colA, colB = st.columns(2)
 with colA:
     sel = st.selectbox("Seleccionar lista:", All, width=300)
@@ -61,24 +60,23 @@ if "selected_items" not in st.session_state:
 Sel_00 = []
 col01, col02, col03 = st.columns(3)
 for i,x in enumerate(Lis_ch):
-    if len(dic_all[sel])>10:        
-        long = len(dic_all[sel])//3 + 1
+    if len(Lis_ch)>10:        
+        long = len(Lis_ch)//3 + 1
         with col01:
-            if i+1 <= long:            
+            if i < long:            
                 checked = st.checkbox(x, value=x in st.session_state.selected_items, key=x)
                 if checked:
                     Sel_00.append(x)
         with col02:
-            if i > long and i <= 2*long:            
+            if i >= long and i < 2*long:            
                 checked = st.checkbox(x, value=x in st.session_state.selected_items, key=x)
                 if checked:
                     Sel_00.append(x)
         with col03:
-            if i > 2*long:            
+            if i >= 2*long:            
                 checked = st.checkbox(x, value=x in st.session_state.selected_items, key=x)
                 if checked:
-                    Sel_00.append(x)
-        
+                    Sel_00.append(x)       
     else:    
         checked = st.checkbox(x, value=x in st.session_state.selected_items, key=x)
         if checked:
